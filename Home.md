@@ -7,5 +7,5 @@ To simulate the results of the S.BUS we have built a processing.org  sketch to v
 
 You can follow us here:
 
-http://www.robotmaker.eu/ROBOTmaker/quadcopter-3d-proximity-sensing/sbus-graphical-representation
-https://www.facebook.com/ROBOTmaker-1710927162471276/
+- http://www.robotmaker.eu/ROBOTmaker/quadcopter-3d-proximity-sensing/sbus-graphical-representation
+- https://www.facebook.com/ROBOTmaker-1710927162471276/
