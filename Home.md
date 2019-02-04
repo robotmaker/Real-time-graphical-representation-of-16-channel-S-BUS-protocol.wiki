@@ -73,7 +73,7 @@ The bytes are litte Endian which means that to read the full
 *  Channel2 = 00000010 10001100 < - result of &  (and-ing) them together 
 * Channels[2]  = ((buffer[2]>>3|buffer[3]<<5)  & 0x07FF);
 
-Conversion of S.BUS to create Channel 3:
+**Conversion of S.BUS to create Channel 3:**
 * 3rd Channel = last 2 bit of byte3 and 8 bits of byte 4 and some bits from byte 5. 
 * Here we have even more to play around with. Someone with a sense of humour surely designed this. 
 * Talk about "why make things simple if we can make it very difficult..."
