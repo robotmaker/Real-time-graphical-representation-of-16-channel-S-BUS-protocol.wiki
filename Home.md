@@ -2,13 +2,15 @@ The Sketches here are Arduino and Processing Sketches which enables you to:
 1. Use an Arduino (e.g. Nano, Mini, Micro) to read and interpret the 16 Channel S-Bus on your Frsky receivers (such as the XR8 or XR4) and to expand the number of servos or other devices on your radio controller model to make full use of the 16 channels.
 1. use the processing.org sketch to visualize and simulate the 16 channel S-Bus used on Frsky receivers. By using processing sketch you can visualize (in real-time)  the position of the sticks, switches and sliders on the Trananis transmitter. I've only tested it on the Frsky SBUS, but should work with any radio equipment that uses the standard SBUS protocol (such as Futuba).  
 
-**Why is this useful, I hear you ask?**
- 
-Well, quite a few reasons actually. The XR8 or XR4 only have 4 connectors for servos, so it's useful to use an Arduino (e.g. a Mini, Micro or Nano) to expand the number of servos to as many as you want or to use one of the channels as a digital switch e.g. to turn on lights, sound a buzzer, turn on a camera or control a gimbal,  trigger telemetry or perhaps launch a parachute! 
-
 I'm using a Frsky Trananis transmitter and the XR8 & XR4 receiver's for this project as these have the S-Bus communication port for control of up-to 16 channels on a single bus.
 
-To get this to work, you'll need to dedicate on pin of the Arduino to read the SBUS data at the (10.000 baud rate) and other the other pins as PWM for servos or as digital output pins; as you like. To visualize the data using the processing.org sketch you just need to use a serial to USB converte 
+**Why is this useful, I hear you ask?**
+ 
+Well, quite a few reasons actually. The XR8 or XR4 only have 4 connectors for servos, so it's useful to use an Arduino (e.g. a Mini, Micro or Nano) to expand the number of servos on your RC model (using the PWM pins) or use digital and analogue pins as digital input and output switches e.g. to turn on lights, sound a buzzer, turn on a camera or control a gimbal,  trigger telemetry or perhaps launch a parachute! 
+
+You'll need to dedicate one pin of the Arduino serial RX pins to read the SBUS data (inverted 10.000 baud, even, 2-stop) and  PWM pins for controlling the servos and other digital output pins; as you like. Not all Arduino's can read that fast but works well with the Arduino Nano and Arduino Mini. 
+
+To visualize the 16 channel SBUS, use the processing.org sketch and connect a USB port a FTDI converter Arduino (configured to read inverted serial data)  [See the Video](https://www.youtube.com/watch?time_continue=71&v=UAR65jER6WY).  
 
 The processing.org sketch, merely graphically displays the S.BUS data so you can simulate the results of the S.BUS in advance. The processing.org  sketch is Java and  almost identical to the Arduino C++ script; so this was quite easy to convert to a sketch.
  
