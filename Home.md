@@ -8,7 +8,7 @@ I'm using a Frsky Trananis transmitter and the XR8 & XR4 receiver's for this pro
  
 Well, quite a few reasons actually. The XR8 or XR4 only have 4 connectors for servos, so it's useful to use an Arduino (e.g. a Mini, Micro or Nano) to expand the number of servos on your RC model (using the PWM pins) or use digital and analogue pins as digital input and output switches e.g. to turn on lights, sound a buzzer, turn on a camera or control a gimbal,  trigger telemetry or perhaps launch a parachute! 
 
-You'll need to dedicate one pin of the Arduino serial RX pins to read the SBUS data (inverted 10.000 baud, even, 2-stop) and  PWM pins for controlling the servos and other digital output pins; as you like. Not all Arduino's can read that fast but works well with the Arduino Nano and Arduino Mini. 
+You'll need to dedicate the Arduino UART RX pins to read the SBUS data (inverted 10.000 baud, even, 2-stop) and  PWM pins for controlling the servos and other digital output pins; as you like. Not all Arduino's can read that fast but works well with the Arduino Nano and Arduino Mini. 
 
 To visualize the 16 channel SBUS, use the processing.org sketch and connect a USB port a FTDI converter Arduino (configured to read inverted serial data)  [See the Video](https://www.youtube.com/watch?time_continue=71&v=UAR65jER6WY).  
 
