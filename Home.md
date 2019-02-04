@@ -1,5 +1,5 @@
 The Sketches here are Arduino and Processing Sketches which enables you to:
-1. Use the Arduino to read 16 Channel S-Bus to control divices on your radio controller model.
+1. Use an Arduino (e.g. Nano, Mini, Micro) to read and interpret the 16 Channel S-Bus to control additional devices on your radio controller model.
 1. use the processing.org sketch to visualize the 16 channel S-Bus used on Frsky receivers (such as the XR8 or XR4). By using processing sketch you can visualize (in real-time)  the position of the sticks, switches and sliders on the Trananis transmitter. I've only tested it on the Frsky SBUS, but should work with any radio equipment that uses the standard SBUS protocol (such as Futuba).  
 
 **Why is this useful, I hear you ask?**
