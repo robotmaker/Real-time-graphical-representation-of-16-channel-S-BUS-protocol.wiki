@@ -29,7 +29,7 @@ Inverted signal: Which means the Arduino can't read this straight out-the-box wi
 
 * **Channel Bits:** The Channels are 11 bits in length, so the bytes need to be split-up (explained below) 
 
-* **Start Byte:**is B1111000 (240) which arrives as MSB (i.e. highest bit arrives first). I decided not to convert this to MSB and so I'm searching for B00001111 (15) as the start byte instead.
+* **Start Byte:** is B1111000 (240) which arrives as MSB (i.e. highest bit arrives first). I decided not to convert this to MSB and so I'm searching for B00001111 (15) as the start byte instead.
 
 * **Stop Byte:** B0000000. The bytes arrive in MSB, but are assembled as little Endian, which means some bytes from the subdequent byte need to  comes before the 1st byte (confused? - you are not alone, but this is explained more below)
 
