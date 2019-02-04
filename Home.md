@@ -22,10 +22,15 @@ Inverted signal: Which means the Arduino can't read this straight out-the-box wi
 
 ***Baud Rate:** 100000 (Yes - that is a non-standard  baud rate and rather fast for some micro-controller UARTs' to keep up with.)
 ***Partity:** Even
+
 ***StopBits:** 2
+
 ***Packet size:** 25 Bytes in one packet- which contains all 16 channels and fail-safe information
+
 ***Channel Bits:** The Channels are 11 bits in length, so the bytes need to be split-up (explained below) 
+
 ***Start Byte:  **is B1111000 (240) which arrives as MSB (i.e. highest bit arrives first). I decided not to convert this to MSB and so I'm searching for B00001111 (15) as the start byte instead.
+
 ***Stop Byte:** B0000000. The bytes arrive in MSB, but are assembled as little Endian, which means some bytes from the subdequent byte need to  comes before the 1st byte (confused? - you are not alone, but this is explained more below)
 
 **Logic of S.BUS packet to channel conversions**
