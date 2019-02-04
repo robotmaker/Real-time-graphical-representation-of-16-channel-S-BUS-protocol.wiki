@@ -38,63 +38,65 @@ The program starts by checking the serial port for data. If data arrives, it the
 Buffer[0] contains the start byte value of 15,  so this is ignored. The first byte appears in Buffer[1]
 The Channels are 11 bits in length, so we use the 1st bytes (8 bits) + the 1st 3 bits of the second byte. As this little Endian we actual need the last 3 bits of the second byte which is in fact the first bytes. Pictures normally help here.
 The 1st channel = 1st byte + 3 bits from the 2nd byte
-This channel packet of 11 bits is  then read backwards. 
-As the inByte variable is already converted to integers we can move bits along as follows:
- byte 1 = 00000000 00000011  (say the value is 3)
- byte 2 = ‭01100100‬  (say the value of the 2nd byte is 100) 
+* This channel packet of 11 bits is  then read backwards. 
+* As the inByte variable is already converted to integers we can move bits along as follows:
+*  byte 1 = 00000000 00000011  (say the value is 3)
+*  byte 2 = ‭01100100‬  (say the value of the 2nd byte is 100) 
 but we are only interested in the last 3 bits which need to be moved in front of the 1st byte,...
- byte 2 = ‭01100100 00000000 - ...So shift this byte along left by 8 and it looks like this 
-byte 2 = | (or) the two bytes together and you get this
-byte 1 =    00000000 00000011
-byte 2 =    ‭01100100 00000000
-Channel 1 = 01100100 00000011 <- the intermediate result
+ * byte 2 = ‭01100100 00000000 - ...So shift this byte along left by 8 and it looks like this 
+* byte 2 = | (or) the two bytes together and you get this
+* byte 1 =    00000000 00000011
+* byte 2 =    ‭01100100 00000000
+* Channel 1 = 01100100 00000011 <- the intermediate result
  But we were only  interested in the 1st 3 bits of byte 2 so we need strip the 1st 5 bits by and-ing with 2047 (11 bits) & (and) the two together and you get this....
-Channel1 = 01100100 00000011 
- 2047     = 00000111 11111111
-Channel1 = 00000100 00000011 <- the final result
+* Channel1 = 01100100 00000011 
+*  2047     = 00000111 11111111
+* Channel1 = 00000100 00000011 <- the final result
 The bytes are litte Endian which means that to read the full
-Channels[1]  = ((buffer[1]|buffer[2]<<8) & 0x07FF); //The first Channel
-Conversion of S.BUS to create Channel 2:   
- 2nd Channel = last 5 bit of byte2 and 8 bits of byte 3. Here we need to play around some more.
- Remove the 1st 3 bits of byte2 by pushing them off to the right
- byte 2   = 00000000 ‭01100100
- byte 2   = 00000000 ‭00001100 moved 3 to the right
- byte 3   = 00000000 ‭01010100 lets say that byte 3 is this
-byte 3   = 00001010 10000000 moved 5 to the left to get the 5 bytes we need in place (remember this is MSB so bits in byte 3 comes before bits in byte 2)
- | (or) byte 2 and 3 them together to get the 11 bits in place for channels2
- byte 2   = 00000000 ‭00001100 
- byte 3   = 00001010 10000000 
-Channel2 = 00001010 10001100 < - result of| (or-ing) them together 
-again we were only  interested in 11 bits so strip the package by and-ing with 2047 (11 bits)
-& (and) the two together and you get this....
-Channel2 = 00001010 10001100 < - interim result of| (or-ing) them together 
-2047     = 00000111 11111111 
- Channel2 = 00000010 10001100 < - result of &  (and-ing) them together 
-Channels[2]  = ((buffer[2]>>3|buffer[3]<<5)  & 0x07FF);
+* Channels[1]  = ((buffer[1]|buffer[2]<<8) & 0x07FF); //The first Channel
+
+**Conversion of S.BUS to create Channel 2:**   
+ * 2nd Channel = last 5 bit of byte2 and 8 bits of byte 3. Here we need to play around some more.
+*  Remove the 1st 3 bits of byte2 by pushing them off to the right
+*  byte 2   = 00000000 ‭01100100
+*  byte 2   = 00000000 ‭00001100 moved 3 to the right
+*  byte 3   = 00000000 ‭01010100 lets say that byte 3 is this
+* byte 3   = 00001010 10000000 moved 5 to the left to get the 5 bytes we need in place (remember this is MSB so bits in byte 3 comes before bits in byte 2)
+*  | (or) byte 2 and 3 them together to get the 11 bits in place for channels2
+*  byte 2   = 00000000 ‭00001100 
+*  byte 3   = 00001010 10000000 
+* Channel2 = 00001010 10001100 < - result of| (or-ing) them together 
+* again we were only  interested in 11 bits so strip the package by and-ing with 2047 (11 bits)
+* & (and) the two together and you get this....
+* Channel2 = 00001010 10001100 < - interim result of| (or-ing) them together 
+* 2047     = 00000111 11111111 
+*  Channel2 = 00000010 10001100 < - result of &  (and-ing) them together 
+* Channels[2]  = ((buffer[2]>>3|buffer[3]<<5)  & 0x07FF);
+
 Conversion of S.BUS to create Channel 3:
-3rd Channel = last 2 bit of byte3 and 8 bits of byte 4 and some bits from byte 5. 
-Here we have even more to play around with. Someone with a sense of humour surely designed this. 
-Talk about "why make things simple if we can make it very difficult..."
-Remove the 1st 6 bits of byte3 by pushing them off to the right
-byte 2   = 00000000 ‭00001100 
- byte 3   = 00000000 ‭00000001 moved 6 to the right
-byte 4   = 00000000 10101010 lets say that byte 4 is this
- byte 4   = 00000010 10101000 moved 2 to the left to get the  bytes we need in place
-| (or) byte 3 and 4 together to get the 11 bits in place for channels3
- byte 3   = 00000000 ‭00000001
- byte 4   = 00000010 10101000
-Channel3 = 00000010 10101001 < - result of| (or-ing) them together 
- byte 5   = 00000000 10110101 lets say that byte 5 is this
-byte 5   = 11010100 00000000 moved 10 to the left to get the  bytes we need in place
-Channel3 = 00000010 10101001 < - result of prrevious| (or-ing) them together 
-Channel3 = 11010110 10101001 <- result of or-ing shift byte 5 and previous or-ing
- | (or) byte 5  together with the current channel 3  to get the 11 bits in place for channels3
-  again we were only  interested in 11 bits so strip the package by and-ing with 2047 (11 bits)
-& (and) the two together and you get this....
-Channel3 = 11010110 10101001 <- result of or-ing shift byte 5 and previous or-ing
-2047     = 00000111 11111111 
-Channel3 = 00000110 10101001 < - result of &  (and-ing) them together 
-...and so on
+* 3rd Channel = last 2 bit of byte3 and 8 bits of byte 4 and some bits from byte 5. 
+* Here we have even more to play around with. Someone with a sense of humour surely designed this. 
+* Talk about "why make things simple if we can make it very difficult..."
+* Remove the 1st 6 bits of byte3 by pushing them off to the right
+* byte 2   = 00000000 ‭00001100 
+*  byte 3   = 00000000 ‭00000001 moved 6 to the right
+* byte 4   = 00000000 10101010 lets say that byte 4 is this
+*  byte 4   = 00000010 10101000 moved 2 to the left to get the  bytes we need in place
+* | (or) byte 3 and 4 together to get the 11 bits in place for channels3
+*  byte 3   = 00000000 ‭00000001
+*  byte 4   = 00000010 10101000
+* Channel3 = 00000010 10101001 < - result of| (or-ing) them together 
+*  byte 5   = 00000000 10110101 lets say that byte 5 is this
+* byte 5   = 11010100 00000000 moved 10 to the left to get the  bytes we need in place
+* Channel3 = 00000010 10101001 < - result of prrevious| (or-ing) them together 
+* Channel3 = 11010110 10101001 <- result of or-ing shift byte 5 and previous or-ing
+*  | (or) byte 5  together with the current channel 3  to get the 11 bits in place for channels3
+*   again we were only  interested in 11 bits so strip the package by and-ing with 2047 (11 bits)
+* & (and) the two together and you get this....
+* Channel3 = 11010110 10101001 <- result of or-ing shift byte 5 and previous or-ing
+* 2047     = 00000111 11111111 
+* Channel3 = 00000110 10101001 < - result of &  (and-ing) them together 
+* ...and so on
 
 BTW: I originally developed this to parse my 360 degree proximity sensor data to a drone flightcontroller for autonomous flight (the project is still on-going).  
 
