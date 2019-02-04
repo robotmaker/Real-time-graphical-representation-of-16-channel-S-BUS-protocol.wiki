@@ -1,10 +1,10 @@
-This Arduino and Processing Sketch enables you to read and visualize the 16 channel S-Bus used on Frsky receivers (such as the XR8 or XR4). By using processing sketch you can visualize (in real-time)  the position of the sticks, switches and sliders on the Trananis transmitter. I've only tested it on the Frsky SBUS, but should work with any radio equipment that uses the standard SBUS protocol (such as Futuba).  
+The Sketches here are Arduino and Processing Sketches which enables you to:
+1. Use the Arduino to read 16 Channel S-Bus to control divices on your radio controller model.
+1. use the processing.org sketch to visualize the 16 channel S-Bus used on Frsky receivers (such as the XR8 or XR4). By using processing sketch you can visualize (in real-time)  the position of the sticks, switches and sliders on the Trananis transmitter. I've only tested it on the Frsky SBUS, but should work with any radio equipment that uses the standard SBUS protocol (such as Futuba).  
 
-Why is this useful, I hear you ask?
+**Why is this useful, I hear you ask?**
  
 Well, quite a few reasons actually. The XR8 or XR4 only have 4 connectors for servos, so it's useful to use an Arduino (e.g. a Mini, Micro or Nano) to expand the number of servos to as many as you want or to use one of the channels as a digital switch e.g. to turn on lights, sound a buzzer, turn on a camera or control a gimbal,  trigger telemetry or perhaps launch a parachute! 
-
-I originally developed this to parse my 360 degree proximity sensor data to a drone flightcontroller for autonomous flight (the project is still on-going).    
 
 I'm using a Frsky Trananis transmitter and the XR8 & XR4 receiver's for this project as these have the S-Bus communication port for control of up-to 16 channels on a single bus.
 
@@ -94,9 +94,13 @@ Channel3 = 11010110 10101001 <- result of or-ing shift byte 5 and previous or-in
 Channel3 = 00000110 10101001 < - result of &  (and-ing) them together 
 ...and so on
 
-You can follow us here:
+BTW: I originally developed this to parse my 360 degree proximity sensor data to a drone flightcontroller for autonomous flight (the project is still on-going).  
+
+You can follow me here:
 
 - http://www.robotmaker.eu/ROBOTmaker/quadcopter-3d-proximity-sensing/sbus-graphical-representation
 - https://www.facebook.com/ROBOTmaker-1710927162471276/
 
 Have fun with this and share your work :-)
+
+Colin
