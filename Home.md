@@ -20,18 +20,18 @@ Please Note: that this is merely our own interpretation of the S.BUS which is pr
 
 Inverted signal: Which means the Arduino can't read this straight out-the-box without being inverted. We just used a simple transistor + resistor circuit to invert the signal. Others have used invertors. Unfortunately it's not possible to read inverted signals on the Arduino UART, but on some other microcontroller this is possible (e.g. certain Microchip PIC controllers can be configured to read inverted signals)
 
-***Baud Rate:** 100000 (Yes - that is a non-standard  baud rate and rather fast for some micro-controller UARTs' to keep up with.)
-***Partity:** Even
+* **Baud Rate:** 100000 (Yes - that is a non-standard  baud rate and rather fast for some micro-controller UARTs' to keep up with.)
+* **Partity:** Even
 
-***StopBits:** 2
+* **StopBits:** 2
 
-***Packet size:** 25 Bytes in one packet- which contains all 16 channels and fail-safe information
+* **Packet size:** 25 Bytes in one packet- which contains all 16 channels and fail-safe information
 
-***Channel Bits:** The Channels are 11 bits in length, so the bytes need to be split-up (explained below) 
+* **Channel Bits:** The Channels are 11 bits in length, so the bytes need to be split-up (explained below) 
 
-***Start Byte:  **is B1111000 (240) which arrives as MSB (i.e. highest bit arrives first). I decided not to convert this to MSB and so I'm searching for B00001111 (15) as the start byte instead.
+* **Start Byte:**is B1111000 (240) which arrives as MSB (i.e. highest bit arrives first). I decided not to convert this to MSB and so I'm searching for B00001111 (15) as the start byte instead.
 
-***Stop Byte:** B0000000. The bytes arrive in MSB, but are assembled as little Endian, which means some bytes from the subdequent byte need to  comes before the 1st byte (confused? - you are not alone, but this is explained more below)
+* **Stop Byte:** B0000000. The bytes arrive in MSB, but are assembled as little Endian, which means some bytes from the subdequent byte need to  comes before the 1st byte (confused? - you are not alone, but this is explained more below)
 
 **Logic of S.BUS packet to channel conversions**
 The program starts by checking the serial port for data. If data arrives, it then does some validation of that data such as:
